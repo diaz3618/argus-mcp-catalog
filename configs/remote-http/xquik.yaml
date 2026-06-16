@@ -1,0 +1,10 @@
+name: "Xquik (remote streamable-HTTP)"
+description: "X data workflows through Xquik's hosted MCP server for tweet search, user lookup, follower export, media download, monitors, webhooks, and posting actions."
+# Secrets: XQUIK_API_KEY - set with: argus-mcp secrets set XQUIK_API_KEY <your-xquik-api-key>
+# Docs: https://docs.xquik.com/mcp/overview
+
+xquik:
+  type: streamable-http
+  url: https://xquik.com/mcp
+  headers:
+    X-API-Key: "${XQUIK_API_KEY}"
