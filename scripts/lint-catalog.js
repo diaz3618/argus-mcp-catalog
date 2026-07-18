@@ -43,6 +43,7 @@ if (!catalog.updated_at || typeof catalog.updated_at !== 'string') {
 // 2. For each category and file, validate existence and YAML structure
 const categories = catalog.categories;
 let totalFiles = 0;
+const listedFiles = new Set();
 
 for (const [category, filenames] of Object.entries(categories)) {
   if (!Array.isArray(filenames) || filenames.length === 0) {
@@ -52,6 +53,7 @@ for (const [category, filenames] of Object.entries(categories)) {
 
   for (const filename of filenames) {
     totalFiles++;
+    listedFiles.add(`${category}/${filename}`);
     const filePath = path.join(CONFIGS_DIR, category, filename);
 
     // Check file exists
@@ -90,6 +92,19 @@ for (const [category, filenames] of Object.entries(categories)) {
     const backendKeys = Object.keys(parsed).filter(k => !reserved.has(k));
     if (backendKeys.length === 0) {
       addError(`configs/${category}/${filename}: no backend-slug key found (expected at least one key besides name and description)`);
+    }
+  }
+}
+
+// Reject YAML files omitted from the generated catalog. Otherwise a new config
+// can pass CI but remain undiscoverable until a later main-branch regeneration.
+for (const entry of fs.readdirSync(CONFIGS_DIR, { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  for (const filename of fs.readdirSync(path.join(CONFIGS_DIR, entry.name))) {
+    if (!filename.endsWith('.yaml')) continue;
+    const relativePath = `${entry.name}/${filename}`;
+    if (!listedFiles.has(relativePath)) {
+      addError(`Config file is not listed in catalog.json: configs/${relativePath}`);
     }
   }
 }
