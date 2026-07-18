@@ -58,7 +58,8 @@
       "exa-remote.yaml",
       "linear-remote.yaml",
       "plantuml.yaml",
-      "semgrep.yaml"
+      "semgrep.yaml",
+      "xquik.yaml"
     ],
     "remote-sse": [
       "deepwiki.yaml",
@@ -86,5 +87,5 @@
       "playwright-container.yaml"
     ]
   },
-  "updated_at": "2026-04-03T02:08:57.175Z"
+  "updated_at": "2026-06-16T00:48:58Z"
 }
