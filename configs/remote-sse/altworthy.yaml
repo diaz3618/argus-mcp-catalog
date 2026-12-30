@@ -1,0 +1,6 @@
+name: "Altworthy (remote streamable-HTTP)"
+description: "Find alternatives to Big Tech apps and compare ownership, pricing and licensing with dated sources. Lookups need no key. Submissions and status checks require OAuth."
+
+altworthy:
+  type: streamable-http
+  url: https://altworthy.com/mcp
