@@ -1,6 +1,9 @@
-name: "Altworthy (remote streamable-HTTP)"
-description: "Find alternatives to Big Tech apps and compare ownership, pricing and licensing with dated sources. Lookups need no key. Submissions and status checks require OAuth."
+name: "Altworthy (public lookups only, Streamable HTTP)"
+description: "Ten free tools compare alternatives to Big Tech apps by owner, price and license, while submissions, corrections and status checks require a separate OAuth connection."
 
+# This configuration does not sign you in. The server also advertises
+# submit_product, propose_change and get_submission. These three tools
+# require a separate OAuth connection. See https://altworthy.com/agents.
 altworthy:
   type: streamable-http
   url: https://altworthy.com/mcp
